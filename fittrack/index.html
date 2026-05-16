@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FitTrack — Your Daily Wellness Companion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/onboarding.css" />
+</head>
+<body class="onboarding-page">
+
+  <!-- Animated background -->
+  <div class="bg-orbs">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+  </div>
+
+  <div class="onboarding-wrap">
+    <!-- Logo -->
+    <div class="brand-logo">
+      <span class="logo-icon">✦</span>
+      <span class="logo-text">FitTrack</span>
+    </div>
+
+    <div class="onboarding-card" id="mainCard">
+      <!-- Step 1: Welcome -->
+      <div class="step active" id="step1">
+        <div class="step-art">
+          <div class="hero-circle">
+            <span class="hero-emoji">🌿</span>
+          </div>
+        </div>
+        <h1 class="step-title">Your Journey to<br/><em>Better You</em> Starts Here</h1>
+        <p class="step-sub">Personalized tracking, AI-powered diet plans, and daily discipline — all in one place.</p>
+        <button class="btn-primary" onclick="nextStep(2)">Let's Begin →</button>
+      </div>
+
+      <!-- Step 2: Personal Info -->
+      <div class="step" id="step2">
+        <h2 class="step-title">Tell Us About You</h2>
+        <p class="step-sub">This helps us create your personalized plan</p>
+        <div class="form-grid">
+          <div class="field-group">
+            <label>Your Name</label>
+            <input type="text" id="userName" placeholder="e.g. Priya" />
+          </div>
+          <div class="field-group">
+            <label>Age</label>
+            <input type="number" id="userAge" placeholder="25" min="10" max="100" />
+          </div>
+          <div class="field-group">
+            <label>Gender</label>
+            <div class="radio-row">
+              <label class="radio-opt"><input type="radio" name="gender" value="female" checked /> Female</label>
+              <label class="radio-opt"><input type="radio" name="gender" value="male" /> Male</label>
+              <label class="radio-opt"><input type="radio" name="gender" value="other" /> Other</label>
+            </div>
+          </div>
+          <div class="field-group">
+            <label>Height (cm)</label>
+            <input type="number" id="userHeight" placeholder="160" min="100" max="250" />
+          </div>
+          <div class="field-group">
+            <label>Current Weight (kg)</label>
+            <input type="number" id="userWeight" placeholder="65" min="30" max="300" step="0.1" />
+          </div>
+          <div class="field-group">
+            <label>Target Weight (kg)</label>
+            <input type="number" id="targetWeight" placeholder="55" min="30" max="300" step="0.1" />
+          </div>
+        </div>
+        <div class="step-btns">
+          <button class="btn-ghost" onclick="nextStep(1)">← Back</button>
+          <button class="btn-primary" onclick="nextStep(3)">Continue →</button>
+        </div>
+      </div>
+
+      <!-- Step 3: Activity & Goals -->
+      <div class="step" id="step3">
+        <h2 class="step-title">Activity & Goals</h2>
+        <p class="step-sub">We'll calibrate your daily targets</p>
+        <div class="form-grid">
+          <div class="field-group full">
+            <label>Activity Level</label>
+            <div class="activity-cards">
+              <label class="act-card">
+                <input type="radio" name="activity" value="sedentary" />
+                <span class="act-icon">🪑</span>
+                <span class="act-name">Sedentary</span>
+                <span class="act-desc">Little/no exercise</span>
+              </label>
+              <label class="act-card">
+                <input type="radio" name="activity" value="light" checked />
+                <span class="act-icon">🚶</span>
+                <span class="act-name">Light</span>
+                <span class="act-desc">1–3 days/week</span>
+              </label>
+              <label class="act-card">
+                <input type="radio" name="activity" value="moderate" />
+                <span class="act-icon">🏃</span>
+                <span class="act-name">Moderate</span>
+                <span class="act-desc">3–5 days/week</span>
+              </label>
+              <label class="act-card">
+                <input type="radio" name="activity" value="active" />
+                <span class="act-icon">🏋️</span>
+                <span class="act-name">Very Active</span>
+                <span class="act-desc">6–7 days/week</span>
+              </label>
+            </div>
+          </div>
+          <div class="field-group">
+            <label>Daily Step Goal</label>
+            <input type="number" id="stepGoal" placeholder="8000" min="1000" max="30000" step="500" value="8000" />
+          </div>
+          <div class="field-group">
+            <label>Anthropic API Key <span class="optional-tag">(for AI Diet Plans)</span></label>
+            <input type="password" id="apiKey" placeholder="sk-ant-..." />
+            <small class="field-hint">Your key stays in your browser only — never sent anywhere else</small>
+          </div>
+        </div>
+        <div class="step-btns">
+          <button class="btn-ghost" onclick="nextStep(2)">← Back</button>
+          <button class="btn-primary" onclick="saveProfile()">Start Tracking 🎯</button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Progress dots -->
+    <div class="step-dots">
+      <div class="dot active" id="dot1"></div>
+      <div class="dot" id="dot2"></div>
+      <div class="dot" id="dot3"></div>
+    </div>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/onboarding.js"></script>
+</body>
+</html>

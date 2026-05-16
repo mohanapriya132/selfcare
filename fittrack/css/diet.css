@@ -1,0 +1,106 @@
+/* Diet Plan Page */
+.diet-hero {
+  background: linear-gradient(135deg, #141e2e, #1a2010);
+  border: 1px solid rgba(86,204,242,0.2);
+  border-radius: var(--radius); padding: 2rem;
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 1.5rem; overflow: hidden;
+}
+.diet-hero-text h2 { font-family: var(--font-display); font-size: 1.5rem; font-weight: 900; margin-bottom: 0.5rem; }
+.diet-hero-text p { color: var(--text2); font-size: 0.9rem; line-height: 1.6; max-width: 400px; }
+
+/* Orbiting food dots */
+.diet-hero-art { position: relative; width: 100px; height: 100px; flex-shrink: 0; }
+.food-orbit {
+  position: absolute; inset: 0; border-radius: 50%;
+  border: 1px dashed rgba(86,204,242,0.3);
+  animation: spin 10s linear infinite;
+}
+.food-dot {
+  position: absolute; font-size: 1.2rem;
+  animation: spin 10s linear infinite reverse;
+}
+.f1 { top: -10px; left: 50%; transform: translateX(-50%); }
+.f2 { right: -10px; top: 50%; transform: translateY(-50%); }
+.f3 { bottom: -10px; left: 50%; transform: translateX(-50%); }
+.f4 { left: -10px; top: 50%; transform: translateY(-50%); }
+.center-brain { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 2rem; }
+
+/* Context panel */
+.context-panel { }
+.context-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem; }
+@media(max-width:700px){ .context-grid { grid-template-columns: 1fr; } }
+
+/* Mood row in diet */
+.mood-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.3rem; }
+.mood-opt { display: flex; align-items: center; gap: 0.3rem; background: var(--bg3); border-radius: 99px; padding: 0.4rem 0.8rem; font-size: 0.82rem; cursor: pointer; border: 1px solid var(--border); transition: border-color 0.2s; }
+.mood-opt:has(input:checked) { border-color: var(--accent); background: rgba(168,224,99,0.1); }
+.mood-opt input { display: none; }
+
+/* Generate button */
+.gen-ai-btn {
+  width: 100%; background: linear-gradient(135deg, var(--accent), var(--accent2));
+  border: none; border-radius: 99px; padding: 1rem;
+  font-size: 1rem; font-weight: 700; cursor: pointer;
+  font-family: var(--font-body); color: #0d0f14;
+  transition: all 0.2s; position: relative; overflow: hidden;
+}
+.gen-ai-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(168,224,99,0.35); }
+.gen-ai-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+.btn-inner { position: relative; z-index: 1; }
+
+.api-warn { background: rgba(242,99,99,0.1); border: 1px solid rgba(242,99,99,0.3); border-radius: var(--radius-sm); padding: 0.8rem 1rem; font-size: 0.85rem; color: var(--accent4); margin-top: 0.8rem; }
+.api-warn a { color: var(--accent); }
+
+/* AI output panel */
+.ai-output-panel { min-height: 200px; }
+
+/* Loading */
+.ai-loading { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 3rem; gap: 1rem; }
+.loading-orbit {
+  width: 60px; height: 60px; border-radius: 50%;
+  border: 2px solid rgba(168,224,99,0.2);
+  border-top-color: var(--accent);
+  animation: spin 1s linear infinite;
+}
+.ai-loading p { color: var(--text2); font-size: 0.9rem; }
+
+/* AI plan output */
+.ai-plan-content { line-height: 1.7; font-size: 0.95rem; }
+.ai-plan-content h2, .ai-plan-content h3 { font-family: var(--font-display); margin-top: 1.2rem; margin-bottom: 0.5rem; }
+.ai-plan-content h2 { font-size: 1.3rem; color: var(--accent); }
+.ai-plan-content h3 { font-size: 1.1rem; color: var(--accent2); }
+.ai-plan-content p { color: var(--text2); margin-bottom: 0.6rem; }
+.ai-plan-content ul, .ai-plan-content ol { padding-left: 1.5rem; color: var(--text2); margin-bottom: 0.6rem; }
+.ai-plan-content li { margin-bottom: 0.3rem; }
+.ai-plan-content strong { color: var(--text); }
+.ai-plan-content em { color: var(--accent3); }
+.ai-plan-content table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.88rem; }
+.ai-plan-content th { background: var(--bg3); padding: 0.6rem 0.8rem; text-align: left; color: var(--text2); border-bottom: 1px solid var(--border); }
+.ai-plan-content td { padding: 0.5rem 0.8rem; border-bottom: 1px solid var(--border); }
+
+/* Plan placeholder */
+.plan-placeholder { display: flex; flex-direction: column; align-items: center; gap: 1rem; padding: 3rem; color: var(--text3); }
+.ph-icon { font-size: 3rem; }
+
+/* Save plan button (dynamically added) */
+.save-plan-btn {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: rgba(168,224,99,0.1); border: 1px solid rgba(168,224,99,0.3);
+  color: var(--accent); border-radius: 99px; padding: 0.5rem 1.2rem;
+  font-size: 0.85rem; font-weight: 600; cursor: pointer; margin-top: 1rem;
+  font-family: var(--font-body); transition: all 0.2s;
+}
+.save-plan-btn:hover { background: rgba(168,224,99,0.2); }
+
+/* Saved plans list */
+.saved-plans-list { display: flex; flex-direction: column; gap: 0.8rem; }
+.saved-plan-item {
+  background: var(--bg3); border-radius: var(--radius-sm); padding: 1rem;
+  display: flex; justify-content: space-between; align-items: flex-start;
+  cursor: pointer; border: 1px solid var(--border); transition: border-color 0.2s;
+}
+.saved-plan-item:hover { border-color: var(--accent); }
+.saved-plan-date { font-size: 0.82rem; color: var(--text2); }
+.saved-plan-preview { font-size: 0.88rem; color: var(--text); margin-top: 0.2rem; }
+.saved-plan-del { background: none; border: none; cursor: pointer; color: var(--text3); font-size: 1rem; }

@@ -1,0 +1,106 @@
+/* ============================
+   Onboarding / Landing Page
+   ============================ */
+.onboarding-page {
+  display: flex; align-items: center; justify-content: center;
+  min-height: 100vh; overflow: hidden; position: relative;
+}
+
+/* Animated orbs */
+.bg-orbs { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+.orb {
+  position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.18;
+  animation: orbFloat 8s ease-in-out infinite;
+}
+.orb1 { width: 500px; height: 500px; background: var(--accent); top: -200px; right: -100px; animation-delay: 0s; }
+.orb2 { width: 400px; height: 400px; background: var(--accent2); bottom: -150px; left: -100px; animation-delay: 3s; }
+.orb3 { width: 300px; height: 300px; background: var(--purple); top: 50%; left: 50%; animation-delay: 6s; }
+
+@keyframes orbFloat {
+  0%,100% { transform: translate(0,0) scale(1); }
+  50% { transform: translate(20px,-30px) scale(1.05); }
+}
+
+/* Wrap */
+.onboarding-wrap {
+  position: relative; z-index: 1;
+  display: flex; flex-direction: column; align-items: center;
+  gap: 1.5rem; padding: 2rem; width: 100%; max-width: 580px;
+}
+
+/* Brand */
+.brand-logo { display: flex; align-items: center; gap: 0.6rem; }
+.logo-icon { font-size: 1.4rem; color: var(--accent); }
+.logo-text { font-family: var(--font-display); font-size: 1.6rem; font-weight: 900; letter-spacing: -0.02em; }
+
+/* Card */
+.onboarding-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 2.5rem;
+  width: 100%;
+  box-shadow: var(--shadow);
+  min-height: 400px;
+}
+
+/* Steps */
+.step { display: none; }
+.step.active { display: flex; flex-direction: column; gap: 1.2rem; }
+
+.step-art { display: flex; justify-content: center; margin-bottom: 0.5rem; }
+.hero-circle {
+  width: 100px; height: 100px; border-radius: 50%;
+  background: linear-gradient(135deg, rgba(168,224,99,0.2), rgba(86,204,242,0.15));
+  border: 1px solid rgba(168,224,99,0.3);
+  display: flex; align-items: center; justify-content: center;
+  animation: pulse 3s ease-in-out infinite;
+}
+.hero-emoji { font-size: 2.5rem; }
+
+@keyframes pulse {
+  0%,100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(168,224,99,0.2); }
+  50% { transform: scale(1.04); box-shadow: 0 0 0 20px rgba(168,224,99,0); }
+}
+
+.step-title { font-family: var(--font-display); font-size: 1.8rem; font-weight: 900; line-height: 1.2; }
+.step-title em { color: var(--accent); font-style: normal; }
+.step-sub { color: var(--text2); font-size: 0.95rem; line-height: 1.6; }
+
+/* Form grid */
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.form-grid .full { grid-column: 1/-1; }
+@media(max-width:500px){ .form-grid { grid-template-columns: 1fr; } }
+
+/* Radio row */
+.radio-row { display: flex; gap: 0.8rem; flex-wrap: wrap; margin-top: 0.3rem; }
+.radio-opt { display: flex; align-items: center; gap: 0.35rem; cursor: pointer; font-size: 0.9rem; }
+.radio-opt input[type="radio"] { accent-color: var(--accent); }
+
+/* Activity cards */
+.activity-cards { display: grid; grid-template-columns: repeat(4,1fr); gap: 0.7rem; margin-top: 0.4rem; }
+@media(max-width:500px){ .activity-cards { grid-template-columns: repeat(2,1fr); } }
+
+.act-card {
+  background: var(--bg3); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 0.9rem 0.6rem;
+  text-align: center; cursor: pointer;
+  transition: all 0.2s; display: flex; flex-direction: column; align-items: center; gap: 0.3rem;
+}
+.act-card:has(input:checked) { border-color: var(--accent); background: rgba(168,224,99,0.1); }
+.act-card input { display: none; }
+.act-icon { font-size: 1.5rem; }
+.act-name { font-size: 0.85rem; font-weight: 600; }
+.act-desc { font-size: 0.72rem; color: var(--text2); }
+
+/* Field hint */
+.field-hint { font-size: 0.75rem; color: var(--text3); margin-top: 0.3rem; }
+.optional-tag { background: rgba(168,224,99,0.15); color: var(--accent); font-size: 0.7rem; padding: 0.15rem 0.5rem; border-radius: 99px; margin-left: 0.3rem; }
+
+/* Step buttons */
+.step-btns { display: flex; gap: 1rem; justify-content: space-between; margin-top: 0.5rem; }
+
+/* Dots */
+.step-dots { display: flex; gap: 0.5rem; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--surface2); transition: all 0.3s; }
+.dot.active { background: var(--accent); width: 24px; border-radius: 4px; }

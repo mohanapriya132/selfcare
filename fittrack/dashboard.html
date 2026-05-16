@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FitTrack — Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body class="dashboard-page">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="logo-icon">✦</span>
+      <span class="logo-text">FitTrack</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="nav-item active">
+        <span class="nav-icon">📊</span><span>Dashboard</span>
+      </a>
+      <a href="log.html" class="nav-item">
+        <span class="nav-icon">📝</span><span>Daily Log</span>
+      </a>
+      <a href="diet.html" class="nav-item">
+        <span class="nav-icon">🥗</span><span>Diet Plan</span>
+      </a>
+      <a href="progress.html" class="nav-item">
+        <span class="nav-icon">📈</span><span>Progress</span>
+      </a>
+      <a href="skincare.html" class="nav-item">
+        <span class="nav-icon">✨</span><span>Skin & Body</span>
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <a href="index.html" class="nav-item settings-link" onclick="resetProfile()">
+        <span class="nav-icon">⚙️</span><span>Settings</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="date-nav">
+          <button class="date-btn" onclick="shiftDate(-1)">‹</button>
+          <div class="date-display">
+            <span class="date-label" id="dateLabel">Today</span>
+            <span class="date-value" id="dateValue">—</span>
+          </div>
+          <button class="date-btn" onclick="shiftDate(1)" id="nextDateBtn">›</button>
+        </div>
+        <button class="today-pill" onclick="goToday()">Today</button>
+      </div>
+      <div class="topbar-right">
+        <div class="user-chip" id="userChip">
+          <span class="user-avatar">🌿</span>
+          <span id="userNameDisplay">—</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Greeting Banner -->
+    <div class="greeting-banner">
+      <div class="greeting-text">
+        <h2 id="greetingText">Good Morning!</h2>
+        <p id="greetingSubtext">Let's crush today's goals 💪</p>
+      </div>
+      <div class="greeting-art">
+        <div class="art-ring"></div>
+        <span class="art-emoji" id="greetingEmoji">🌅</span>
+      </div>
+    </div>
+
+    <!-- Stats Row -->
+    <div class="stats-row">
+      <div class="stat-card primary">
+        <div class="stat-top">
+          <span class="stat-icon">⚖️</span>
+          <span class="stat-label">Current Weight</span>
+        </div>
+        <div class="stat-value" id="currentWeightStat">—</div>
+        <div class="stat-unit">kg</div>
+        <div class="stat-delta" id="weightDelta">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-top">
+          <span class="stat-icon">🎯</span>
+          <span class="stat-label">Target</span>
+        </div>
+        <div class="stat-value" id="targetWeightStat">—</div>
+        <div class="stat-unit">kg</div>
+        <div class="stat-delta positive" id="targetProgress">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-top">
+          <span class="stat-icon">🔥</span>
+          <span class="stat-label">Calories</span>
+        </div>
+        <div class="stat-value" id="calorieStat">0</div>
+        <div class="stat-unit">/ <span id="calorieGoal">—</span> kcal</div>
+        <div class="stat-delta" id="calorieDelta">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-top">
+          <span class="stat-icon">👟</span>
+          <span class="stat-label">Steps</span>
+        </div>
+        <div class="stat-value" id="stepStat">0</div>
+        <div class="stat-unit">/ <span id="stepGoalDisplay">—</span></div>
+        <div class="stat-delta" id="stepPercent">—</div>
+      </div>
+    </div>
+
+    <!-- Progress Rings Row -->
+    <div class="rings-row">
+      <div class="ring-card">
+        <div class="ring-wrap">
+          <svg class="ring-svg" viewBox="0 0 100 100">
+            <circle class="ring-bg" cx="50" cy="50" r="40"/>
+            <circle class="ring-fill calorie-ring" id="calorieRing" cx="50" cy="50" r="40" stroke-dasharray="0 251.2"/>
+          </svg>
+          <div class="ring-center">
+            <span class="ring-pct" id="caloriePct">0%</span>
+            <span class="ring-lbl">Calories</span>
+          </div>
+        </div>
+      </div>
+      <div class="ring-card">
+        <div class="ring-wrap">
+          <svg class="ring-svg" viewBox="0 0 100 100">
+            <circle class="ring-bg" cx="50" cy="50" r="40"/>
+            <circle class="ring-fill step-ring" id="stepRing" cx="50" cy="50" r="40" stroke-dasharray="0 251.2"/>
+          </svg>
+          <div class="ring-center">
+            <span class="ring-pct" id="stepPct">0%</span>
+            <span class="ring-lbl">Steps</span>
+          </div>
+        </div>
+      </div>
+      <div class="ring-card">
+        <div class="ring-wrap">
+          <svg class="ring-svg" viewBox="0 0 100 100">
+            <circle class="ring-bg" cx="50" cy="50" r="40"/>
+            <circle class="ring-fill water-ring" id="waterRing" cx="50" cy="50" r="40" stroke-dasharray="0 251.2"/>
+          </svg>
+          <div class="ring-center">
+            <span class="ring-pct" id="waterPct">0%</span>
+            <span class="ring-lbl">Water</span>
+          </div>
+        </div>
+      </div>
+      <div class="ring-card">
+        <div class="ring-wrap">
+          <svg class="ring-svg" viewBox="0 0 100 100">
+            <circle class="ring-bg" cx="50" cy="50" r="40"/>
+            <circle class="ring-fill goal-ring" id="goalRing" cx="50" cy="50" r="40" stroke-dasharray="0 251.2"/>
+          </svg>
+          <div class="ring-center">
+            <span class="ring-pct" id="goalPct">0%</span>
+            <span class="ring-lbl">Daily Goal</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Two Column: Quick Log + Today's Routine -->
+    <div class="two-col">
+
+      <!-- Quick Log -->
+      <div class="panel quick-log">
+        <h3 class="panel-title">⚡ Quick Log</h3>
+
+        <div class="quick-section">
+          <label class="ql-label">Morning Weight (kg)</label>
+          <div class="ql-row">
+            <input type="number" class="ql-input" id="weightInput" placeholder="65.5" step="0.1" />
+            <button class="ql-btn" onclick="logWeight()">Log</button>
+          </div>
+        </div>
+
+        <div class="quick-section">
+          <label class="ql-label">🥗 Add Food</label>
+          <div class="ql-row">
+            <input type="text" class="ql-input" id="foodName" placeholder="e.g. Idli (2 pieces)" />
+            <input type="number" class="ql-input small" id="foodCal" placeholder="kcal" />
+            <select class="ql-select" id="foodMeal">
+              <option value="breakfast">☀️ Breakfast</option>
+              <option value="lunch">🌞 Lunch</option>
+              <option value="snack">🌿 Snack</option>
+              <option value="dinner">🌙 Dinner</option>
+            </select>
+            <button class="ql-btn" onclick="logFood()">Add</button>
+          </div>
+        </div>
+
+        <div class="quick-section">
+          <label class="ql-label">👟 Steps Today</label>
+          <div class="ql-row">
+            <input type="number" class="ql-input" id="stepsInput" placeholder="5000" />
+            <button class="ql-btn" onclick="logSteps()">Save</button>
+          </div>
+        </div>
+
+        <div class="quick-section">
+          <label class="ql-label">💧 Water (glasses)</label>
+          <div class="water-dots" id="waterDots"></div>
+        </div>
+
+        <div class="quick-section">
+          <label class="ql-label">🏋️ Exercise</label>
+          <div class="ql-row">
+            <input type="text" class="ql-input" id="exerciseName" placeholder="e.g. Morning Walk" />
+            <input type="number" class="ql-input small" id="exerciseMins" placeholder="mins" />
+            <button class="ql-btn" onclick="logExercise()">Add</button>
+          </div>
+        </div>
+
+        <div class="quick-section">
+          <label class="ql-label">📐 Body Measurements (cm)</label>
+          <div class="measure-grid">
+            <div class="ql-row">
+              <input type="number" class="ql-input" id="measureWaist" placeholder="Waist" step="0.1" />
+              <input type="number" class="ql-input" id="measureHip" placeholder="Hip" step="0.1" />
+              <input type="number" class="ql-input" id="measureChest" placeholder="Chest" step="0.1" />
+            </div>
+            <button class="ql-btn full-btn" onclick="logMeasurements()">Save Measurements</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Today's Routine -->
+      <div class="panel routine-panel">
+        <h3 class="panel-title">📅 Today's Routine</h3>
+        <div class="routine-timeline" id="routineTimeline">
+          <!-- Generated by JS -->
+        </div>
+        <button class="gen-plan-btn" onclick="window.location.href='diet.html'">
+          🤖 Get AI Diet Plan
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Food Log Table -->
+    <div class="panel food-log-panel">
+      <h3 class="panel-title">🍽️ Today's Food Log</h3>
+      <div class="food-log-list" id="foodLogList">
+        <div class="empty-state">No food logged yet. Add your meals above! 🥗</div>
+      </div>
+      <div class="food-log-total">
+        Total: <strong id="totalCalDisplay">0</strong> kcal consumed &nbsp;|&nbsp;
+        Burned: <strong id="totalBurnDisplay">0</strong> kcal &nbsp;|&nbsp;
+        Net: <strong id="netCalDisplay">0</strong> kcal
+      </div>
+    </div>
+
+    <!-- Burn & Day Summary -->
+    <div class="two-col">
+      <div class="panel">
+        <h3 class="panel-title">🔥 Calorie Burn</h3>
+        <div class="burn-info" id="burnInfo">
+          <div class="burn-row"><span>BMR (Base)</span><span id="bmrVal">—</span></div>
+          <div class="burn-row"><span>Exercise Burn</span><span id="exerciseBurnVal">0 kcal</span></div>
+          <div class="burn-row"><span>Steps Burn</span><span id="stepBurnVal">0 kcal</span></div>
+          <div class="burn-row total-row"><span>Total Burn</span><span id="totalBurnVal">—</span></div>
+        </div>
+        <div class="estimated-days">
+          <span>⏳ Estimated days to goal:</span>
+          <strong id="daysToGoal">—</strong>
+        </div>
+      </div>
+      <div class="panel">
+        <h3 class="panel-title">✅ Day Checklist</h3>
+        <div class="checklist" id="dayChecklist">
+          <!-- Generated by JS -->
+        </div>
+        <div class="day-complete-btn-wrap">
+          <button class="day-complete-btn" onclick="markDayComplete()">Mark Day Complete ✦</button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast"></div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
